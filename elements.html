@@ -7,6 +7,58 @@
 </head>
 <body>
     <h1>Взаємодія JavaScript з елементами HTML</h1>
-    <input>
+    <input type="number" id="num1">
+    <input type="number" id="num2">
+    <button onclick="sum()">+</button>
+     <button onclick="sub()">-</button>
+      <button onclick="div()">/</button>
+       <button onclick="mul()">*</button>
+        <button onclick="pow()">**</button>
+    <span id="result"></span>
+   <p>
+    Найпростіший спосіб взаємодіяти з елементом -
+    це задати йому атрибут "id". При цьому звернення
+    до цього елемента буде аналогічним як до змінної
+    з тим же іменем.
+   </p>
+    <script>
+        // функції - іменовані скріпти - можливість
+        //виконати блок коду за іменем
+        function sum() {
+           var x = Number(num1.value); //num1 - id першого блоку
+            var y = Number(num2.value); 
+            result.innerText = `${x} + ${y} = ${x + y}`;
+        }
+         function sub() {
+           var x = Number(num1.value); //num1 - id першого блоку
+            var y = Number(num2.value); 
+            result.innerText = `${x} - ${y} = ${x - y}`;
+        }
+         function div() {
+           var x = Number(num1.value); //num1 - id першого блоку
+            var y = Number(num2.value); 
+            result.innerText = `${x} / ${y} = ${x / y}`;
+        }
+         function mul() {
+           var x = Number(num1.value); //num1 - id першого блоку
+            var y = Number(num2.value); 
+            result.innerText = `${x} * ${y} = ${x * y}`;
+        }
+         function pow() {
+           var x = Number(num1.value); //num1 - id першого блоку
+            var y = Number(num2.value); 
+            result.innerText = `${x} ** ${y} = ${x ** y}`;
+        }
+        /*
+        інженерний (експоненційний) формат чисел
+        1.23Е3
+        мантиса - цифри числа, записані так, що кома була
+        після першої цифри
+        експонента - ступінь числа 10 на яку слід домножити
+        мантису
+        1.23Е3 = 1.23 * 10**3 = 1230
+        1.23Е-3 = 1.23 * 10**-3 = 0.00123
+        */
+    </script>
 </body>
 </html>
