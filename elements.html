@@ -9,11 +9,8 @@
     <h1>Взаємодія JavaScript з елементами HTML</h1>
     <input type="number" id="num1">
     <input type="number" id="num2">
-    <button onclick="sum()">+</button>
-     <button onclick="sub()">-</button>
-      <button onclick="div()">/</button>
-       <button onclick="mul()">*</button>
-        <button onclick="pow()">**</button>
+    <button onclick="calculate()">=</button>
+   <br>
     <span id="result"></span>
    <p>
     Найпростіший спосіб взаємодіяти з елементом -
@@ -24,30 +21,15 @@
     <script>
         // функції - іменовані скріпти - можливість
         //виконати блок коду за іменем
-        function sum() {
+        function calculate() {
            var x = Number(num1.value); //num1 - id першого блоку
             var y = Number(num2.value); 
-            result.innerText = `${x} + ${y} = ${x + y}`;
-        }
-         function sub() {
-           var x = Number(num1.value); //num1 - id першого блоку
-            var y = Number(num2.value); 
-            result.innerText = `${x} - ${y} = ${x - y}`;
-        }
-         function div() {
-           var x = Number(num1.value); //num1 - id першого блоку
-            var y = Number(num2.value); 
-            result.innerText = `${x} / ${y} = ${x / y}`;
-        }
-         function mul() {
-           var x = Number(num1.value); //num1 - id першого блоку
-            var y = Number(num2.value); 
-            result.innerText = `${x} * ${y} = ${x * y}`;
-        }
-         function pow() {
-           var x = Number(num1.value); //num1 - id першого блоку
-            var y = Number(num2.value); 
-            result.innerText = `${x} ** ${y} = ${x ** y}`;
+            result.innerHTML = 
+           `${x} + ${y} = ${x + y}<br>
+            ${x} - ${y} = ${x - y}<br>
+            ${x} / ${y} = ${x / y}<br>
+            ${x} * ${y} = ${x * y}<br>
+            ${x} ** ${y} = ${x ** y}`;
         }
         /*
         інженерний (експоненційний) формат чисел
