@@ -4,6 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arrays</title>
+
+
+    <style>
+    table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    th, td {
+        border: 1px solid black;
+        padding: 10px;
+        text-align: center;
+    }
+
+    th {
+        background-color: rgb(199, 230, 173);
+    }
+
+    tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+</style>
 </head>
 <body>
     <h1>Множинні дані. Масиви. Об'єкти</h1>
@@ -43,6 +65,9 @@
        //але для пратичних цілей, 
        // масиви зазвичай містять дані одного типу
        var tasks = [
+        {name: "Завдання", importance: "важливість",
+         timeStart: "початок", timeFinish: "кінець", duration: "тривалість"
+        },
         {name: "Виконати домашнє завдання", importance: "висока", 
         timeStart: "18:00", timeFinish: "19:00", duration: 60},
 
@@ -56,11 +81,31 @@
     //  у квадратних дужках, 
     // індекс - це порядковий номер елемента
     // який починається з нуля
-       taskDiv.innerHTML = 
-       tasks[0].name + " " + tasks[0].importance + tasks[0].timeStart +tasks[0].timeFinish + tasks[0].duration + "<br>" + 
-       tasks[1].name + " " + tasks[1].importance + tasks[1].timeStart + tasks[1].timeFinish + tasks[1].duration + "<br>" + 
-       tasks[2].name + " " + tasks[2].importance + tasks[2].timeStart + tasks[2].timeFinish + tasks[2].duration + "<br>";
-    </script>
+       
+var table = "<table>";
 
+table += "<tr>";
+table += "<th>Назва завдання</th>";
+table += "<th>Важливість</th>";
+table += "<th>Початок</th>";
+table += "<th>Кінець</th>";
+table += "<th>Тривалість</th>";
+table += "</tr>";
+
+for (var i = 0; i < tasks.length; i++) {
+    table += "<tr>";
+    table += "<td>" + tasks[i].name + "</td>";
+    table += "<td>" + tasks[i].importance + "</td>";
+    table += "<td>" + tasks[i].timeStart + "</td>";
+    table += "<td>" + tasks[i].timeFinish + "</td>";
+    table += "<td>" + tasks[i].duration + "</td>";
+    table += "</tr>";
+}
+
+table += "</table>";
+
+taskDiv.innerHTML = table;
+    </script>
+     
 </body>
 </html>
