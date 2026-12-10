@@ -35,3 +35,27 @@ function create() {
         div4.innerHTML += '<img src="golden-apple.png" width="40">';
     }
 }
+      function createTable() {
+
+            let n = Number(document.getElementById("number").value);
+
+            let table = "<table border='1' cellpadding='10'>";
+
+            for (let i = 1; i <= n; i++) {
+
+                table += "<tr>";
+
+                for (let j = 1; j <= n; j++) {
+
+                    table += "<td>" + (i * j) + "</td>";
+
+                }
+
+                table += "</tr>";
+            }
+
+            table += "</table>";
+
+            document.getElementById("result").innerHTML = table;
+        }
+document.getElementById("result").innerHTML = table;
