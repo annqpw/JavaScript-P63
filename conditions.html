@@ -30,11 +30,70 @@
              <code>2==3 </code> повертає <code>false</code> <br/>
              <code>0== '' </code> повертає <code>true</code> <br/> 
              <code>1==true</code> повертає <code>true</code> <br/>
+              <code>123=="0123"</code> повертає <code>true</code> <br/>
         </li>
-        <li></li>
-        <li></li>
-        <li></li>
+        <li>
+            <code>===</code> - сувора рівність:
+            операнди вважаються рівними якщо вони рівні та
+            мають однаковий тип: <br/>
+            <code>2=== 2 </code> повертає <code>true</code> <br/>
+            <code>2=== '2' </code> повертає <code>false</code> <br/>
+             <code>2===3 </code> повертає <code>false</code> <br/>
+             <code>0=== '' </code> повертає <code>false</code> <br/> 
+             <code>1===true</code> повертає <code>false</code> <br/>
+             <code>"2"==="2"</code> повертає <code>true</code> <br/>
+              <code>"2"==='2'</code> повертає <code>true</code> <br/>
+        </li>
+        <li>
+            <code>!=</code> - нерівність (несувора) - протилежний оператор до <code>==</code>
+        </li>
+        <li>
+             <code>!==</code> - нерівність (сувора) - протилежний оператор до <code>===</code>
+        </li>
     </ol>
+    <h2>Відношення</h2>
+    <p>
+        Всі відношення порівнюють за  несуворим принципом і
+        також мають 4 оператори:
+        <ol>
+            <li><code>&lt;</code> - менше<br/>
+             <code>2&lt;2 </code> повертає <code>false</code> <br/>
+                 <code>2&lt;3 </code> повертає <code>true</code> <br/>
+                 </li>
+                  <li><code>&lt;=</code> - менше-рівно<br/>
+             <code>2&lt;=2 </code> повертає <code>true</code> <br/>
+                 <code>2&lt;=3 </code> повертає <code>true</code> <br/>
+                 </li>
+                 <li><code>&gt;</code> - більше<br/>
+             <code>2&gt;2 </code> повертає <code>false</code> <br/>
+                 <code>3&gt;2 </code> повертає <code>true</code> <br/>
+                 </li>
+                  <li><code>&gt;=</code> - більше-рівно<br/>
+             <code>2&gt;=2 </code> повертає <code>true</code> <br/>
+                 <code>3&gt;=2 </code> повертає <code>true</code> <br/>
+                 </li>
+        </ol>
+    </p>
+    <h2>Сполучники умов(логічні оператори)</h2>
+    <p>
+        Сполучники умовних виразів дозволяють перевірити декілька умов 
+        та встановити спільний результат
+    </p>
+    <ul>
+        <li><code>&&</code> - AND (логічне "ТА") - умови
+        мають виконуватися всі разом, якщо хоча б одна умова є хибною,
+    то й весь результат вважається хибним. Може сполучати
+    довільну кількість умов</li>
+        <li><code>||</code> - OR (логічне "АБО") - результат є 
+        істинним якщо принаймні одна з умов є істинною.
+        Також може сполучати довільну кількість умов</li>
+        <li>
+            <code>!</code> - NOT (логічне "НІ") - результат 
+            перетворюється на протилежний. Діє на один вираз 
+        </li>
+    </ul>
+    <button onclick="alert (prompt('Введіть пароль') == 123)">Перевірити пароль</button>
+    <button onclick="alert (prompt('Введіть пароль') === '123')">Перевірити пароль</button>
     <script>
 
     </script>
