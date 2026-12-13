@@ -108,6 +108,7 @@
 
     <p><button onclick="diagnostics()">Медична діагностика</button></p>
     <p><button onclick="age()">Вкажіть вік</button></p>
+     <p><button onclick="ventilyator()">Керування вентилятором</button></p>
     <script>
         function diagnostics() {
             const t = Number
@@ -152,7 +153,22 @@
                 alert('Ви пенсіонер,вам краще залишитися вдома');
             }
         }
-        
+        function ventilyator() {
+            const temperature = Number(prompt('Введіть температуру процесора'));
+            if (temperature < 50) {
+                alert('Охолодження не потрібне');
+            } else if (temperature >= 50 && temperature < 65) {
+                alert('Потрібно тихе охолодження (мала швидкість)');
+            } else if (temperature >= 65 && temperature < 75) {
+                alert('Потрібно середнє охолодження');
+            } else if (temperature >= 75 && temperature < 90) {
+                alert('Потрібно інтенсивне охолодження');
+            }
+                else {
+                    alert('Процесор перегрівається! Вимкніть із живлення!');
+                }
+        }
+
     </script>
 </body>
 </html>
