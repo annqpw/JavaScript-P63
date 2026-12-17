@@ -41,18 +41,36 @@
     id="block2" >Не наводься на мене</div>
     <div style="width: 100px; height: 100px; border: 1px solid black" 
     id="block3" >Не наводься на мене</div>
-
+    <p id="points">Залишилося влучень: 14</p>
     <div style="width: 900px; height: 500px; border: 1px solid black" >
+        
      <div 
-     style=" margin: 100px 0 0 100px; width: 50px; height: 50px; border-radius: 50%; background-color: blue;"
+     style=" margin: 100px 0 0 100px; width: 60px; height: 60px; border-radius: 50%; background-image: url('game.png'); background-size: cover;"
      id="block4"></div>
         
     </div>
     <script>
         let interval=2000;
+        let hits = 14;
+        let timer;
         block4.onclick = function() {
-            alert('+1 point');
+            alert('+1 бал');
+            hits--;
+            document.getElementById('points').style.fontSize = (16 + (14 - hits) * 1) + 'px';
+document.getElementById('points').innerHTML = 'Залишилося влучень: ' + hits;
             interval = interval - 100;
+           if (interval <= 600) {
+    alert('Ви виграли!');
+
+    clearTimeout(timer);
+
+    interval = 2000;
+    hits = 14;
+
+    document.getElementById('points').innerHTML = 'Залишилося влучень: ' + hits;
+document.getElementById('points').style.fontSize = '16px';
+    move();
+}
         };
 
       
@@ -60,7 +78,7 @@
                 let x = Math.round(Math.random() * 850);
                 let y = Math.round(Math.random() * 450);
                 block4.style.margin= `${y}px 0 0 ${x}px`;
-                setTimeout(move, interval);
+                timer = setTimeout(move, interval);
             }
             move();
         block2.onmouseenter =function()  {
@@ -72,6 +90,32 @@
         block3.onmouseleave = function() {
             block3.style['background'] = "none";
         }
+        
     </script>
+    <style>
+        #points {
+    display: inline-block;
+    padding: 10px 18px;
+    background: linear-gradient(
+        to bottom,
+        #fff34e 0%,
+        #ffc51c 35%,
+        #f49a08 75%,
+        #d97708 100%
+    );
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 900;
+    border: 5px solid #a65b24;
+    border-radius: 40px;
+    text-shadow: 2px 2px 2px #a65b24;
+    box-shadow:
+        inset 0 3px 4px rgba(255,255,255,0.7),
+        0 4px 0 #713c1b,
+        0 6px 9px rgba(0,0,0,0.3);
+    transition: font-size 0.3s;
+}
+    </style>
 </body>
 </html>
